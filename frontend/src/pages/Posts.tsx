@@ -49,6 +49,7 @@ export function Posts() {
       setError("Delete failed");
       return;
     }
+    setPosts((prev) => prev.filter((post) => post.id !== id));
   };
 
   const filtered = clientFilterPosts(posts, search);
