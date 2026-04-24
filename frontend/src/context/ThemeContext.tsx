@@ -1,4 +1,10 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
 type Theme = "light" | "dark";
 
@@ -11,14 +17,18 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
+  const themeInLocalStorage: Theme = localStorage.getItem("theme") as Theme;
+  const [theme, setThemeState] = useState<Theme>(themeInLocalStorage);
 
   const setTheme = (t: Theme) => {
     setThemeState(t);
+    localStorage.setItem("theme", t);
   };
 
   const toggleTheme = () => {
-    setThemeState(prev => (prev === "dark" ? "light" : "dark"));
+    const themeToset = theme === "dark" ? "light" : "dark";
+    setThemeState(themeToset);
+    localStorage.setItem("theme", themeToset);
   };
 
   const value = useMemo(
@@ -30,7 +40,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     [theme],
   );
 
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+  );
 }
 
 export function useTheme(): ThemeContextValue {

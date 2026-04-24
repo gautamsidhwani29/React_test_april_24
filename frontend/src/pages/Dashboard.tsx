@@ -5,6 +5,7 @@ import { StatCard } from "../components/StatCard";
 
 export function Dashboard() {
   const { user } = useAuth();
+  // console.log(user)
   const [postCount, setPostCount] = useState<number | null>(null);
 
   useEffect(() => {
@@ -33,8 +34,16 @@ export function Dashboard() {
         </div>
       </section>
       <section className="grid gap-3 sm:grid-cols-2">
-        <StatCard label="Your posts" value={postCount ?? "—"} style={{ marginBottom: 8 }} />
-        <StatCard label="Workspace" value="CreatorHub" style={{ marginBottom: 8 }} />
+        <StatCard
+          label="Your posts"
+          value={postCount ?? "—"}
+          style={{ marginBottom: 8 }}
+        />
+        <StatCard
+          label="Workspace"
+          value="CreatorHub"
+          style={{ marginBottom: 8 }}
+        />
       </section>
     </div>
   );

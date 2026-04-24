@@ -57,6 +57,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })();
   }, []);
 
+  
+
+
+
   const login = useCallback(async (email: string, password: string) => {
     const res = await apiFetch("/auth/login", {
       method: "POST",
@@ -73,10 +77,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = useCallback(() => {
+    console.log("logging out")
     localStorage.removeItem("ch_token");
     setUser(null);
     setTokenState(null);
   }, []);
+  
+
 
   const value = useMemo(
     () => ({

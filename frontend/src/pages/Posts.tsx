@@ -18,7 +18,9 @@ function clientFilterPosts(posts: Post[], q: string): Post[] {
 
 export function Posts() {
   const [posts, setPosts] = useState<Post[]>([]);
-  const [statusFilter, setStatusFilter] = useState<"all" | "draft" | "published">("all");
+  const [statusFilter, setStatusFilter] = useState<
+    "all" | "draft" | "published"
+  >("all");
   const [search, setSearch] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -39,7 +41,7 @@ export function Posts() {
 
   useEffect(() => {
     void loadPosts();
-  }, []);
+  }, [loadPosts]);
 
   const onDelete = async (id: string) => {
     const res = await apiFetch("/posts/" + id, { method: "DELETE" });
@@ -64,7 +66,9 @@ export function Posts() {
         status: "draft",
       }),
     });
-    setNewTitle(newTitle);
+    setNewTitle("");
+    setNewBody("");
+    await loadPosts();
   }
 
   return (
@@ -75,9 +79,11 @@ export function Posts() {
         <label className="flex items-center gap-1">
           Status
           <select
-            className="rounded border border-neutral-600 bg-neutral-900 px-2 py-1"
+            className="rounded border border-neutral-600 bg-white-900 px-2 py-1"
             value={statusFilter}
-            onChange={e => setStatusFilter(e.target.value as typeof statusFilter)}
+            onChange={(e) =>
+              setStatusFilter(e.target.value as typeof statusFilter)
+            }
           >
             <option value="all">All</option>
             <option value="draft">Draft</option>
@@ -87,34 +93,40 @@ export function Posts() {
         <label className="flex items-center gap-1">
           Search
           <input
-            className="rounded border border-neutral-600 bg-neutral-900 px-2 py-1"
+            className="rounded border border-neutral-600 bg-white-900 px-2 py-1"
             value={search}
-            onChange={e => setSearch(e.target.value)}
+            onChange={(e) => setSearch(e.target.value)}
             placeholder="Title…"
           />
         </label>
       </div>
-      <form onSubmit={createPost} className="space-y-2 rounded border border-neutral-600 p-3">
+      <form
+        onSubmit={createPost}
+        className="space-y-2 rounded border border-neutral-600 p-3"
+      >
         <div className="font-medium">New draft</div>
         <input
-          className="w-full rounded border border-neutral-600 bg-neutral-900 px-2 py-1"
+          className="w-full rounded border border-neutral-600 bg-white-900 px-2 py-1"
           placeholder="Title"
           value={newTitle}
-          onChange={e => setNewTitle(e.target.value)}
+          onChange={(e) => setNewTitle(e.target.value)}
         />
         <textarea
-          className="w-full rounded border border-neutral-600 bg-neutral-900 px-2 py-1"
+          className="w-full rounded border border-neutral-600 bg-white-900 px-2 py-1"
           placeholder="Body"
           rows={3}
           value={newBody}
-          onChange={e => setNewBody(e.target.value)}
+          onChange={(e) => setNewBody(e.target.value)}
         />
-        <button type="submit" className="rounded border border-neutral-600 px-2 py-1">
+        <button
+          type="submit"
+          className="rounded border border-neutral-600 px-2 py-1"
+        >
           Save draft
         </button>
       </form>
       <div className="space-y-2">
-        {filtered.map(p => (
+        {filtered.map((p) => (
           <PostCard
             key={p.id}
             post={p}

@@ -3,12 +3,15 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 export function Login() {
-  const { login } = useAuth();
+  const { login, user } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState("creator@creatorhub.test");
   const [password, setPassword] = useState("password123");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  if (user) {
+    navigate("/Dashboard");
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -33,7 +36,7 @@ export function Login() {
           <input
             className="rounded border border-neutral-600 bg-neutral-900 px-2 py-1"
             value={email}
-            onChange={e => setEmail(e.target.value)}
+            onChange={(e) => setEmail(e.target.value)}
             autoComplete="username"
           />
         </label>
@@ -43,7 +46,7 @@ export function Login() {
             type="password"
             className="rounded border border-neutral-600 bg-neutral-900 px-2 py-1"
             value={password}
-            onChange={e => setPassword(e.target.value)}
+            onChange={(e) => setPassword(e.target.value)}
             autoComplete="current-password"
           />
         </label>
